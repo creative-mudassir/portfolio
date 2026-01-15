@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative_Mudassir - Data Scientist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #111111;
+            --primary-green: #00ff88;
+            --secondary-green: #00cc6a;
+            --accent-green: #00ffaa;
+            --youtube-red: #FF0000;
+            --youtube-dark-red: #cc0000;
+            --linkedin-blue: #0077b5;
+            --whatsapp-green: #25D366;
+            --gmail-red: #EA4335;
+            --text-light: #f0f0f0;
+            --text-gray: #aaaaaa;
+            --card-bg: #1a1a1a;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .logo-text:hover {
+            filter: brightness(1.2);
+        }
+        
+        .logo-dot {
+            color: var(--primary-green);
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-green);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .code-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .code-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background-color: #ff5f57; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #28ca42; }
+        
+        .code-content {
+            font-family: 'Courier New', monospace;
+            color: var(--text-light);
+        }
+        
+        .code-line {
+            margin-bottom: 8px;
+        }
+        
+        .code-comment {
+            color: var(--text-gray);
+        }
+        
+        .code-keyword {
+            color: #ff79c6;
+        }
+        
+        .code-function {
+            color: #50fa7b;
+        }
+        
+        .code-var {
+            color: #8be9fd;
+        }
+        
+        /* Section Common Styles */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-green);
+        }
+        
+        .youtube-section-title::after {
+            background-color: var(--youtube-red);
+        }
+        
+        /* YouTube Section */
+        .youtube-section {
+            background-color: rgba(255, 0, 0, 0.02);
+            border-top: 1px solid rgba(255, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 0, 0, 0.1);
+        }
+        
+        .youtube-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .youtube-content {
+            flex: 1;
+        }
+        
+        .youtube-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .youtube-stat-item {
+            text-align: center;
+        }
+        
+        .youtube-stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--youtube-red);
+            line-height: 1;
+        }
+        
+        .youtube-stat-label {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-top: 10px;
+        }
+        
+        .youtube-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .youtube-card {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .youtube-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--youtube-red);
+        }
+        
+        .youtube-icon {
+            font-size: 4rem;
+            color: var(--youtube-red);
+            margin-bottom: 20px;
+        }
+        
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--youtube-red);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .youtube-btn:hover {
+            background-color: var(--youtube-dark-red);
+            transform: translateY(-3px);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-category h3 i {
+            font-size: 1.2rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .skill-name {
+            color: var(--text-light);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background-color: var(--primary-green);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 70px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 22px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .timeline-date {
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-desc {
+            color: var(--text-gray);
+        }
+        
+        .university-link {
+            color: var(--primary-green);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--primary-green);
+            transition: all 0.3s;
+        }
+        
+        .university-link:hover {
+            color: var(--accent-green);
+            border-bottom: 1px solid var(--accent-green);
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+        
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 200, 255, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-size: 3rem;
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .project-title:hover {
+            color: var(--primary-green);
+        }
+        
+        .project-desc {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            background-color: rgba(0, 255, 136, 0.1);
+            transition: background-color 0.3s;
+        }
+        
+        .project-link:hover {
+            background-color: rgba(0, 255, 136, 0.2);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--secondary-black);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-desc {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 12px 25px;
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .contact-link:hover {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        /* Brand-colored contact links */
+        .whatsapp-link {
+            border-color: rgba(37, 211, 102, 0.2);
+        }
+        
+        .whatsapp-link i {
+            color: var(--whatsapp-green);
+        }
+        
+        .whatsapp-link:hover {
+            background-color: rgba(37, 211, 102, 0.1);
+            color: var(--whatsapp-green);
+        }
+        
+        .linkedin-link {
+            border-color: rgba(0, 119, 181, 0.2);
+        }
+        
+        .linkedin-link i {
+            color: var(--linkedin-blue);
+        }
+        
+        .linkedin-link:hover {
+            background-color: rgba(0, 119, 181, 0.1);
+            color: var(--linkedin-blue);
+        }
+        
+        .youtube-link {
+            border-color: rgba(255, 0, 0, 0.2);
+        }
+        
+        .youtube-link i {
+            color: var(--youtube-red);
+        }
+        
+        .youtube-link:hover {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: var(--youtube-red);
+        }
+        
+        .email-link {
+            border-color: rgba(234, 67, 53, 0.2);
+        }
+        
+        .email-link i {
+            color: var(--gmail-red);
+        }
+        
+        .email-link:hover {
+            background-color: rgba(234, 67, 53, 0.1);
+            color: var(--gmail-red);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .youtube-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-stats, .youtube-stats {
+                flex-wrap: wrap;
+            }
+            
+            .youtube-stat-value {
+                font-size: 2.5rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .projects-grid, .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a  class="logo">
+                    <div class="logo-text">Creative_Mudassir</div>
+                    <div class="logo-dot">.</div>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#education" class="nav-link">Education</a>
+                    <a href="#youtube" class="nav-link">YouTube</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title fade-in">Mudassir Iftikhar</h1>
+                    <h2 class="hero-subtitle fade-in">Data Scientist & AI Integration Engineer</h2>
+                    <p class="hero-desc fade-in">
+                        Automation and AI Integration Engineer with 4+ years of experience building scalable, 
+                        AI-powered products and workflows. Specialized in Python, OpenAI APIs, Salesforce integrations, 
+                        and data pipelines. Proven success delivering production-ready automation solutions for 
+                        international startups in fully remote environments.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item fade-in">
+                            <div class="stat-value">4+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">App Installations</div>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <div class="stat-value">50+</div>
+                            <div class="stat-label">Research Citations</div>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <div class="stat-value">6</div>
+                            <div class="stat-label">Journal Publications</div>
+                        </div>
+                        <div class="stat-item fade-in">
+                            <div class="stat-value">9K+</div>
+                            <div class="stat-label">YouTube Subscribers</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image fade-in">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-dot dot-red"></div>
+                            <div class="code-dot dot-yellow"></div>
+                            <div class="code-dot dot-green"></div>
+                        </div>
+                        <div class="code-content">
+                            <div class="code-line"><span class="code-comment"># Data Scientist & AI Engineer</span></div>
+                            <div class="code-line"><span class="code-keyword">class</span> <span class="code-function">MudassirIftikhar</span>:</div>
+                            <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-keyword">self</span>):</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">self</span>.<span class="code-var">skills</span> = [</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"Machine Learning"</span>,</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"Deep Learning"</span>,</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"Python"</span>,</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"Salesforce AI"</span>,</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"OpenAI APIs"</span></div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;]</div>
+                            <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">def</span> <span class="code-function">build_ai_products</span>(<span class="code-keyword">self</span>):</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-comment">"Scalable AI Solutions"</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- YouTube Section -->
+    <section id="youtube" class="section youtube-section">
+        <div class="container">
+            <h2 class="section-title youtube-section-title fade-in">YouTube Channel</h2>
+            <div class="youtube-container">
+                <div class="youtube-content">
+                    <div class="youtube-stats">
+                        <div class="youtube-stat-item fade-in">
+                            <div class="youtube-stat-value">9,000+</div>
+                            <div class="youtube-stat-label">Subscribers</div>
+                        </div>
+                        <div class="youtube-stat-item fade-in">
+                            <div class="youtube-stat-value">250+</div>
+                            <div class="youtube-stat-label">Videos</div>
+                        </div>
+                        <div class="youtube-stat-item fade-in">
+                            <div class="youtube-stat-value">800K+</div>
+                            <div class="youtube-stat-label">Views</div>
+                        </div>
+                    </div>
+                    <p class="hero-desc fade-in" style="margin-top: 30px;">
+                        I create educational content on Data Science, Machine Learning, and AI technologies. 
+                        My channel "Creative Mudassir" focuses on practical implementations, tutorials, and 
+                        insights into the latest AI trends. Join our growing community of tech enthusiasts!
+                    </p>
+                    <a href="https://www.youtube.com/@creative_mudassir" target="_blank" class="youtube-btn fade-in">
+                        <i class="fab fa-youtube"></i> Visit My YouTube Channel
+                    </a>
+                </div>
+                <div class="youtube-image fade-in">
+                    <div class="youtube-card">
+                        <div class="youtube-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 10px;">Creative Mudassir</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 20px;">
+                            Data Science & AI Tutorials
+                        </p>
+                        <a href="https://www.youtube.com/@creative_mudassir" target="_blank" class="youtube-btn">
+                            <i class="fab fa-youtube"></i> Subscribe Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name">Deep Learning</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">CNN Architectures</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">Model Optimization</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="88"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">Feature Engineering</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+                    </ul>
+                </div>
+                
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-code"></i> Programming & Tools</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name">Python</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="96"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">SQL</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">TensorFlow/PyTorch</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">Scikit-learn</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+                    </ul>
+                </div>
+                
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-cloud"></i> Platforms & Integration</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name">Salesforce</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="88"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">OpenAI APIs</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="93"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">AppExchange Deployment</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        <li class="skill-item">
+                            <span class="skill-name">Data Pipelines</span>
+                        </li>
+                        <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Work Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">JAN 2022 - PRESENT</span>
+                        <h3 class="timeline-title">HTTPEAK PTY LTD</h3>
+                        <p class="timeline-desc">
+                            Core work on LazyAdmin: AI-Powered Data Analysis & Insights by integrating OpenAI APIs, 
+                            Gemini Pro, Apex Classes, and Salesforce systems. Built and scaled a Salesforce AppExchange 
+                            product while collaborating with team in a fully remote environment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025 - PRESENT</span>
+                        <h3 class="timeline-title">Master's in Data Science</h3>
+                        <p class="timeline-desc">
+                            <a href="https://www.hse.ru/en/" target="_blank" class="university-link">
+                                National Research HSE University, Moscow
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2020 - 2023</span>
+                        <h3 class="timeline-title">Bachelor's in Computer Science</h3>
+                        <p class="timeline-desc">
+                            <a href="https://smiu.edu.pk/" target="_blank" class="university-link">
+                                Sindh Madressatul Islam University, Karachi
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Projects & Research</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-img">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="project-content">
+                        <a href="https://play.google.com/store/apps/details?id=com.leaflens.pdda2&hl=en" target="_blank" class="project-title">Leaf Lens</a>
+                        <p class="project-desc">
+                            Advanced CNN technology to identify 38 plant type's diseases, providing treatment 
+                            advice to boost agricultural productivity. Deployed with 500+ installations.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.leaflens.pdda2&hl=en" target="_blank" class="project-link">
+                                <i class="fab fa-google-play"></i> Play Store
+                            </a>
+                        </div>
+                        <div class="project-stats">
+                            <span>500+ Installations</span>
+                            <span>CNN Technology</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-img">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="project-content">
+                        <a href="https://scholar.google.com/citations?user=seT_AvoAAAAJ&hl=en" target="_blank" class="project-title">Research Publications</a>
+                        <p class="project-desc">
+                            Deep Learning specialist with 5 journal publications and a co-authored book 
+                            focused on CNNs. Bridging the gap between theoretical research and implementing 
+                            high-performance neural architectures.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://scholar.google.com/citations?user=seT_AvoAAAAJ&hl=en" target="_blank" class="project-link">
+                                <i class="fas fa-graduation-cap"></i> Google Scholar
+                            </a>
+                        </div>
+                        <div class="project-stats">
+                            <span>48+ Citations</span>
+                            <span>5 Publications</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-img">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-content">
+                        <a href="https://lazyadmin.httpeak.com/" target="_blank" class="project-title">LazyAdmin AI</a>
+                        <p class="project-desc">
+                            AI-powered Salesforce product for data analysis and insights using OpenAI APIs 
+                            and Gemini Pro. Successfully deployed on Salesforce AppExchange.
+                        </p>
+                        <div class="project-links">
+                            <a href="https://lazyadmin.httpeak.com/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Visit Website
+                            </a>
+                        </div>
+                        <div class="project-stats">
+                            <span>Salesforce AI</span>
+                            <span>AppExchange</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title fade-in">Let's Connect</h2>
+            <p class="contact-desc fade-in">
+                I'm always open to discussing AI, data science, and potential collaborations. 
+                Feel free to reach out through any of these channels.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:mudassiriftikhar07@gmail.com" class="contact-link email-link fade-in">
+                    <i class="fas fa-envelope"></i> mudassiriftikhar07@gmail.com
+                </a>
+                <a href="https://wa.me/923232618339" target="_blank" class="contact-link whatsapp-link fade-in">
+                    <i class="fab fa-whatsapp"></i> +92 3232618339
+                </a>
+                <a href="https://www.linkedin.com/in/mudassir-cs/" target="_blank" class="contact-link linkedin-link fade-in">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://www.youtube.com/@creative_mudassir" target="_blank" class="contact-link youtube-link fade-in">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© <span id="current-year">2023</span> Mudassir Iftikhar. All Rights Reserved.</p>
+                <p>Data Scientist & AI Integration Engineer</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script type="text/babel">
+        // React component for interactive elements
+        const { useState, useEffect, useRef } = React;
+        
+        // Main App Component
+        function App() {
+            const [activeSection, setActiveSection] = useState('home');
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            
+            // Handle scroll to update active section
+            useEffect(() => {
+                const handleScroll = () => {
+                    const sections = ['home', 'skills', 'experience', 'education', 'youtube', 'projects', 'contact'];
+                    const scrollPosition = window.scrollY + 100;
+                    
+                    for (const section of sections) {
+                        const element = document.getElementById(section);
+                        if (element) {
+                            const { offsetTop, offsetHeight } = element;
+                            if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                                setActiveSection(section);
+                                break;
+                            }
+                        }
+                    }
+                };
+                
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            // Handle scroll animations
+            useEffect(() => {
+                const fadeElements = document.querySelectorAll('.fade-in');
+                
+                const fadeObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            
+                            // Animate skill bars
+                            if (entry.target.classList.contains('skill-category')) {
+                                setTimeout(() => {
+                                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                                    skillBars.forEach(bar => {
+                                        const width = bar.getAttribute('data-width');
+                                        bar.style.width = width + '%';
+                                    });
+                                }, 300);
+                            }
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                fadeElements.forEach(el => fadeObserver.observe(el));
+                
+                return () => fadeObserver.disconnect();
+            }, []);
+            
+            // Mobile menu toggle
+            const toggleMobileMenu = () => {
+                setMobileMenuOpen(!mobileMenuOpen);
+                const navLinks = document.querySelector('.nav-links');
+                if (navLinks) {
+                    navLinks.style.display = mobileMenuOpen ? 'none' : 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.backgroundColor = 'var(--primary-black)';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.borderTop = '1px solid rgba(0, 255, 136, 0.2)';
+                    navLinks.style.zIndex = '1000';
+                }
+            };
+            
+            return null;
+        }
+        
+        // Render the React component
+        ReactDOM.render(<App />, document.getElementById('react-root'));
+    </script>
+    
+    <div id="react-root"></div>
+    
+    <script>
+        // Vanilla JS for additional functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    if (navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                    } else {
+                        navLinks.style.display = 'flex';
+                        navLinks.style.flexDirection = 'column';
+                        navLinks.style.position = 'absolute';
+                        navLinks.style.top = '100%';
+                        navLinks.style.left = '0';
+                        navLinks.style.right = '0';
+                        navLinks.style.backgroundColor = 'var(--primary-black)';
+                        navLinks.style.padding = '20px';
+                        navLinks.style.borderTop = '1px solid rgba(0, 255, 136, 0.2)';
+                        navLinks.style.zIndex = '1000';
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (window.innerWidth <= 768 && navLinks.style.display === 'flex') {
+                            navLinks.style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // Add current year to footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
